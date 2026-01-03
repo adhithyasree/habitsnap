@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Habit</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+<div class="container">
+    <div class="card">
+        <h2>Add Habit 🎯</h2>
+
+        <form method="post" action="/add">
+            <input name="habit_name" placeholder="Habit name" required>
+            <select name="frequency">
+                <option>Daily</option>
+                <option>Weekly</option>
+            </select>
+        <label class="label">Started On</label>
+        <div class="date-wrapper">
+            <input type="date" name="started_on" required>
+            <span class="calendar-icon" onclick="openDate(this)">📅</span>
+
+        </div>
+
+        <label class="label">Completed On</label>
+        <div class="date-wrapper">
+            <input type="date" name="completed_on">
+            <span class="calendar-icon" onclick="openDate(this)">📅</span>
+
+        </div>
+
+
+            <select name="status">
+                <option>Not Done</option>
+                <option>Done</option>
+            </select>
+            <button>Add</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
+
+
+
+
+
+
+
+

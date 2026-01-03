@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Habit</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+<div class="container">
+    <div class="card">
+        <h2>Update Habit ✏️</h2>
+
+        <form method="post">
+            <label class="label">Completed On</label>
+<div class="date-wrapper">
+    <input type="date" name="completed_on" value="{{ habit[1] }}">
+    <span class="calendar-icon" onclick="openDate(this)">📅</span>
+
+</div>
+
+
+            <select name="status">
+                <option {% if habit[2]=="Done" %}selected{% endif %}>Done</option>
+                <option {% if habit[2]=="Not Done" %}selected{% endif %}>Not Done</option>
+            </select>
+            <button>Update</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
+
+
+
+
+
